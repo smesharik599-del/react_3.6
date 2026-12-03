@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useState } from "react";
 
-function NewTaskForm({ onAddTask }) {
-  const [value, setValue] = useState('');
-
+function NewTaskForm({ onAddTask = () => {}, isLoading = false }) {
+  const [value, setValue] = useState("");
   function handleSubmit(event) {
     event.preventDefault();
 
@@ -17,16 +16,17 @@ function NewTaskForm({ onAddTask }) {
 
     onAddTask((prevTasks) => [...prevTasks, newTask]);
 
-    setValue('');
+    setValue("");
   }
 
   return (
     <form onSubmit={handleSubmit}>
       <input
-        className="new-todo"
+        className={"new-todo"}
         placeholder="What needs to be done?"
         value={value}
         onChange={(event) => setValue(event.target.value)}
+        disabled={isLoading}
       />
     </form>
   );

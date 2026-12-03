@@ -6,6 +6,7 @@ import NewTaskForm from "./components/NewTaskForm";
 import Footer from "./components/Footer";
 
 function App() {
+  const [isLoading, setisLoading] = useState(true);
   const [tasks, setTasks] = useState([
     {
       id: 1,
@@ -37,7 +38,10 @@ function App() {
           createdAt: new Date(),
         })),
       )
-      .then((mappedTasks) => setTasks(mappedTasks));
+      .then((mappedTasks) => setTasks(mappedTasks))
+      .finally(() => {
+        setisLoading(false);
+      });
   }, []);
 
   const [filter, setFilter] = useState("All");
@@ -76,7 +80,7 @@ function App() {
       <header className="header">
         <h1>todos</h1>
 
-        <NewTaskForm onAddTask={setTasks} />
+        <NewTaskForm onAddTask={setTasks} isLoading={isLoading} />
       </header>
 
       <section className="main">
